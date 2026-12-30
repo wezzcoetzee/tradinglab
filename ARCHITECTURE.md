@@ -62,6 +62,7 @@ The entry point of the engine is `runOptimization()` in [`lib/backtest/optimizer
 
 - The build is a static export ([`next.config.ts`](next.config.ts)). API routes, server actions and request-time rendering have nowhere to run.
 - A push to `main` deploys to production ([`cloudflare-pages.yml`](.github/workflows/cloudflare-pages.yml)). The workflow does not run on pull requests, so lint and tests are first run by CI after the merge.
+- [`public/staticwebapp.config.json`](public/staticwebapp.config.json) is Azure Static Web Apps format, so its security headers and CSP are not applied on Cloudflare Pages, which reads a `_headers` file. Its `connect-src` does not allow Hyperliquid, so copying the CSP across as it is would break the price ticker.
 
 **Input data**
 

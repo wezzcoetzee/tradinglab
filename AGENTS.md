@@ -37,8 +37,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the system's shape, constraints and k
 
 ```
 app/                    # Multi-page app
-app/page.tsx            # Home → <Backtester />
-app/backtester/         # Backtester route
+app/page.tsx            # Home → landing page linking to the tools
+app/backtester/         # Backtester route → <Backtester />
 app/calculator/position-size/  # Position size calculator
 app/calculator/profit/  # Profit calculator
 app/guides/             # Trading guides index
@@ -51,22 +51,22 @@ lib/backtest/           # Core engine: runner, position manager, calculators
 lib/backtest/optimization.worker.ts  # Web Worker for parallel backtest execution
 ```
 
-**Data flow:** CSV Upload → Validate → Configure Strategy → Web Worker runs all parameter combos → Top-K results displayed
+**Data flow:** CSV Upload → Validate → Configure Strategy → Web Worker runs all parameter combos → Ranked results displayed (top 1000 only when ATR is on)
 
 ## Agent Roles
 
 | Agent | Boundary |
 |-------|----------|
-| `clean-code-engineer` | Feature work, refactoring. Read ARCHITECTURE + FRONTEND first. |
+| `clean-code-engineer` | Feature work, refactoring. Read ARCHITECTURE first. |
 | `test-architect` | Test coverage. Colocated test files, Bun runner, happy-dom. |
 | `codebase-search` | Cross-module exploration. Start from this file's directory map. |
-| `tech-docs-writer` | Documentation. Follow existing doc structure in `docs/`. |
+| `tech-docs-writer` | Documentation. Follow the existing root docs. |
 
 ## Constraints
 
 - **No backend.** Everything runs client-side. No API routes, no server functions.
 - **No database.** No Prisma, no migrations. Data is ephemeral (CSV uploaded per session).
-- **No auth.** No user accounts. No cookies beyond theme preference.
+- **No auth.** No user accounts. Add no cookies of our own (theme preference is in localStorage); Google Analytics in `app/layout.tsx` sets its own.
 - **Static export.** `next.config.ts` has `output: 'export'`. No SSR, no ISR.
 - **Bun only.** No npm/yarn. Use `bun install`, `bun run`, `bunx`.
 - **Prebuild gate.** `bun run build` runs `bun test && eslint` before building. Both must pass.
