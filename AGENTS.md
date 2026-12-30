@@ -33,6 +33,8 @@ bun test <file>  # Single test file
 
 ## Architecture Quick Reference
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system's shape, constraints and key decisions.
+
 ```
 app/                    # Multi-page app
 app/page.tsx            # Home → <Backtester />
