@@ -51,22 +51,6 @@ lib/backtest/optimization.worker.ts  # Web Worker for parallel backtest executio
 
 **Data flow:** CSV Upload → Validate → Configure Strategy → Web Worker runs all parameter combos → Top-K results displayed
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for full details.
-
-## Context Documents
-
-| Document | Purpose |
-|----------|---------|
-| [ARCHITECTURE.md](./ARCHITECTURE.md) | System design, directory structure, data flow |
-| [docs/FRONTEND.md](docs/FRONTEND.md) | Component hierarchy, state, conventions |
-| [docs/PRODUCT_SENSE.md](docs/PRODUCT_SENSE.md) | What the product is, user flows |
-| [docs/DESIGN.md](docs/DESIGN.md) | Design system, theming, responsive |
-| [docs/QUALITY_SCORE.md](docs/QUALITY_SCORE.md) | Quality gates, test coverage |
-| [docs/PLANS.md](docs/PLANS.md) | Current priorities, deferred work |
-| [docs/design-docs/](docs/design-docs/index.md) | Architectural decision records |
-| [docs/product-specs/](docs/product-specs/index.md) | Feature specifications |
-| [docs/exec-plans/](docs/exec-plans/tech-debt-tracker.md) | Tech debt tracker |
-
 ## Agent Roles
 
 | Agent | Boundary |
