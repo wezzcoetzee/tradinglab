@@ -79,7 +79,7 @@ The entry point of the engine is `runOptimization()` in [`lib/backtest/optimizer
 
 **Results**
 
-- `stats` (total, profitable, liquidated) counts every configuration. With ATR on, `results` holds only the top 1000 survivors, so counts must not be derived from it.
+- `stats` (total, profitable, liquidated) counts every configuration. With ATR on, `results` holds only the top 1000 survivors, so counts must not be derived from it. It is empty when every configuration is liquidated.
 - Configs run in summary mode, without per-day rows. Only the best survivor has them.
 
 ## Key decisions

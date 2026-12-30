@@ -6,7 +6,6 @@
     "dev": "next dev",
     "prebuild": "bun test && eslint",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "test": "bun test"
   },
