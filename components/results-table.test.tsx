@@ -81,6 +81,14 @@ describe('ResultsTable', () => {
       expect(container.firstChild).toBeNull();
     });
 
+    test('should_explain_when_every_configuration_was_liquidated_and_none_were_kept', () => {
+      render(<ResultsTable results={[]} baseline={null} isTruncated stats={{ total: 5000, profitable: 0, liquidated: 5000 }} />);
+      expect(screen.getByText(/Every configuration was liquidated/)).toBeDefined();
+      expect(screen.getByText('100.0%')).toBeDefined();
+      expect(screen.queryByText(/showing top/)).toBeNull();
+      expect(screen.queryByText('All Configurations')).toBeNull();
+    });
+
     test('should_render_title_and_configuration_count', () => {
       render(<ResultsTable results={[createMockResult(), createMockResult({ smaPeriod: 30 })]} baseline={null} assetName="BTC" />);
       expect(screen.getByText('BTC Backtest Results')).toBeDefined();

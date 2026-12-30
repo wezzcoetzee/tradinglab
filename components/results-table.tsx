@@ -34,9 +34,11 @@ export function ResultsTable({ results, baseline, bestResultWithDays, isTruncate
     return [...results].sort(compareResults)[0] ?? null;
   }, [results]);
 
-  if (results.length === 0) {
+  if (metrics.total === 0) {
     return null;
   }
+
+  const hasResults = results.length > 0;
 
   return (
     <Card className="w-full">
@@ -44,7 +46,7 @@ export function ResultsTable({ results, baseline, bestResultWithDays, isTruncate
         <CardTitle>{assetName ? `${assetName} Backtest Results` : 'Backtest Results'}</CardTitle>
         <CardDescription>
           {metrics.total} configurations tested
-          {isTruncated && (
+          {isTruncated && hasResults && (
             <span className="text-amber-600 dark:text-amber-400">
               {' '}(showing top {TOP_K_RESULTS} results)
             </span>
@@ -72,9 +74,17 @@ export function ResultsTable({ results, baseline, bestResultWithDays, isTruncate
           />
         )}
 
-        <SmaComparisonTable results={results} baseline={baseline} />
+        {hasResults ? (
+          <>
+            <SmaComparisonTable results={results} baseline={baseline} />
 
-        <AllConfigurationsTable results={results} baseline={baseline} />
+            <AllConfigurationsTable results={results} baseline={baseline} />
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            Every configuration was liquidated, so there are no results to rank.
+          </p>
+        )}
       </CardContent>
     </Card>
   );
