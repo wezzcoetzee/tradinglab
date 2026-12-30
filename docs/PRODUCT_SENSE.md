@@ -84,3 +84,21 @@ Has historical OHLC data from TradingView or similar. Wants to validate whether 
 
 ### Strategy Researcher
 Tests multiple assets and timeframes systematically. Exports results mentally (no export feature yet). Compares SMA performance across different market conditions.
+
+### Beginner Trader
+Learning risk management and easily overwhelmed by complex trading interfaces. Uses the calculators and guides to size positions and understand profit. Needs clarity and guidance more than information density.
+
+## Brand Personality
+
+Calm, trustworthy, clear. The interface should feel like a knowledgeable mentor, not a Wall Street terminal or a flashy startup.
+
+- **References:** TradingView (data-native, dark mode done right), Linear and Vercel (minimal, monochrome, polished).
+- **Avoid:** dense Bloomberg-style UIs, neon-gradient crypto styling, gamified trading that trivialises risk.
+
+## Design Principles
+
+1. **Clarity over density.** Favour whitespace, clear labels and progressive disclosure over packing in data.
+2. **Numbers are sacred.** Monospace, aligned, consistent decimals, green for profit and red for loss. Never truncate or round without saying so.
+3. **Calm confidence.** No urgent pulsing and no FOMO triggers. Colour carries meaning, not decoration.
+4. **Teach, don't assume.** Tooltips, guides and inline help are features, not clutter.
+5. **Responsive and fast.** Web workers for heavy computation, skeletons while loading, full keyboard navigation.
