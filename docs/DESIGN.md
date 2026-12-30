@@ -22,6 +22,8 @@ Key semantic tokens:
 - `--destructive` — error states, liquidation indicators
 - `--border`, `--input`, `--ring` — form controls
 
+Dark mode is the primary context. The base is monochrome, with a gold accent from the brand mark and green/red for profit and loss. Financial figures use the `.data-mono` class (Geist Mono, `tabular-nums`).
+
 ## Layout
 
 - Multi-page app, centered content with `max-w-7xl`
@@ -66,4 +68,4 @@ Standard Tailwind breakpoints. Key responsive patterns:
 
 ## Animation
 
-`tw-animate-css` package provides Tailwind animation utilities. Used sparingly — primarily for progress indicators and transitions.
+`tw-animate-css` package provides Tailwind animation utilities. Used sparingly — primarily for progress indicators and transitions. Page loads use a staggered fade-slide-in. No decorative animation.
