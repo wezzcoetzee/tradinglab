@@ -39,8 +39,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
 bun run build
-bun start
 ```
+
+The build writes a static site to `out/`, which any static file host can serve.
 
 ### Testing
 
