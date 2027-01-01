@@ -20,3 +20,7 @@ global.HTMLInputElement = window.HTMLInputElement;
 global.HTMLButtonElement = window.HTMLButtonElement;
 // @ts-expect-error - happy-dom CustomElementRegistry types don't fully match DOM CustomElementRegistry, but this is expected for testing
 global.customElements = window.customElements;
+// @ts-expect-error - happy-dom Node types don't fully match DOM Node, but this is expected for testing
+global.Node = window.Node;
+// @ts-expect-error - happy-dom MutationObserver types don't fully match DOM MutationObserver, but this is expected for testing
+global.MutationObserver = window.MutationObserver;
