@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import {
   CartesianGrid,
+  type LegendPayload,
   Line,
   LineChart,
   ReferenceDot,
@@ -42,6 +43,9 @@ const equityChartConfig = {
   portfolioValue: { label: 'Strategy', color: 'var(--chart-1)' },
   buyHoldValue: { label: 'Buy & Hold', color: 'var(--chart-3)' },
 } satisfies ChartConfig;
+
+const equityLegendOrder = (item: LegendPayload) =>
+  Object.keys(equityChartConfig).indexOf(String(item.dataKey));
 
 export function PerformanceChart({ result, baseline, assetName }: PerformanceChartProps) {
   const chartData = useMemo(
@@ -142,7 +146,7 @@ export function PerformanceChart({ result, baseline, assetName }: PerformanceCha
                 width={60}
               />
               <ChartTooltip content={<ChartTooltipContent />} />
-              <ChartLegend content={<ChartLegendContent />} />
+              <ChartLegend content={<ChartLegendContent />} itemSorter={equityLegendOrder} />
               <ReferenceLine
                 y={baseline.startingCapital}
                 stroke="var(--muted-foreground)"
