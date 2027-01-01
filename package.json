@@ -10,7 +10,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@hookform/resolvers": "5.7.1",
+    "@hookform/resolvers": "7.0.37",
     "@nktkas/hyperliquid": "^0.32.2",
     "@tanstack/react-virtual": "3.14.9",
     "class-variance-authority": "^0.7.1",
