@@ -10,12 +10,12 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@hookform/resolvers": "5.7.1",
+    "@hookform/resolvers": "7.0.37",
     "@nktkas/hyperliquid": "^0.33.3",
     "@tanstack/react-virtual": "3.15.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^0.563.0",
+    "lucide-react": "^1.96.0",
     "next": "16.5.3",
     "next-themes": "^0.4.6",
     "papaparse": "5.7.2",
