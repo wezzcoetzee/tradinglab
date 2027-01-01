@@ -105,7 +105,11 @@ export function useHyperliquidPrices(): UseHyperliquidPricesReturn {
         // Unmounted while subscribing: cleanup already ran, so release this connection here.
         if (!isMounted) {
           await subscription.unsubscribe().catch(() => {});
-          await transport.close().catch(() => {});
+          try {
+            transport.close();
+          } catch {
+            // Already closed.
+          }
           return;
         }
         subscriptionRef.current = subscription;
